@@ -393,7 +393,7 @@ final class Caster
         }
         if ($value instanceof ToEnum) {
             $case = $value->toEnum();
-            // @phpstan-ignore staticMethod.alreadyNarrowedType (the guard above narrows $enumClass to class-string<UnitEnum> and toEnum() declares UnitEnum, so the certain types read this as always true; at runtime $enumClass is a specific enum and $case may be a case of another one)
+            // toEnum() declares UnitEnum, not $enumClass: the case it returns may belong to another enum.
             if (Type::isInstance($case, $enumClass)) {
                 return $case;
             }
